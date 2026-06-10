@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IMS — 10X Growth with AI · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* === Brand palette === */
+    --bg:#0B1220;
+    --bg-1:#111827;
+    --surface:#161F31;
+    --surface-2:#1F2A40;
+    --line:rgba(255,255,255,0.07);
+    --line-2:rgba(255,255,255,0.14);
+    --ink:#F4F4F7;
+    --ink-2:#B8B8C5;
+    --ink-3:#6B7280;
+    --ink-4:#4D5566;
+    /* Primary greens */
+    --lime:#56D960;
+    --green-1:#56D960;
+    --green-2:#2FA84A;
+    --green-3:#1E7A35;
+    --green-mint:#DDFBE5;
+    --green-soft:#F4FFF6;
+    --lime-2:#2FA84A;
+    /* Accents */
+    --violet:#644EE0;
+    --blue:#3B82F6;
+    /* Poster accent palette */
+    --poster-pink:#E02962;
+    --poster-yellow:#FBBD09;
+    --poster-blue:#8DD6EC;
+    --poster-green:#3DC17A;
+    --poster-cream:#FAEACC;
+    --pad:clamp(20px,4vw,56px);
+    --maxw:1240px;
+    --r-s:12px;
+    --r-m:20px;
+    --r-l:28px;
+    --r-xl:40px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Poppins",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  em{font-style:normal;font-weight:500;color:var(--lime)}
+  .mono{font-family:"JetBrains Mono",monospace;font-feature-settings:"ss01"}
+
+  h1,h2,h3,h4,h5{font-family:"Poppins",sans-serif;font-weight:500;letter-spacing:-0.025em;line-height:1.02;color:var(--ink)}
+  h1{font-size:clamp(24px,6vw,96px);letter-spacing:-0.04em;font-weight:500;line-height:1.05}
+  h2{font-size:clamp(24px,4.5vw,62px);letter-spacing:-0.035em;font-weight:500;line-height:1.1}
+  h3{font-size:clamp(18px,2vw,22px);font-weight:500;letter-spacing:-0.02em;line-height:1.25}
+  h4{font-size:14px;font-weight:500;letter-spacing:-0.01em}
+  h5{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3)}
+  p{color:var(--ink-2);max-width:62ch}
+
+  /* Ambient mesh background */
+  body::before{
+    content:"";position:fixed;inset:-20vh;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(60% 50% at 15% 5%, rgba(213,244,90,0.08), transparent 60%),
+      radial-gradient(55% 45% at 90% 10%, rgba(140,107,255,0.10), transparent 65%),
+      radial-gradient(70% 60% at 50% 100%, rgba(213,244,90,0.04), transparent 70%);
+    filter:blur(40px);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,0.025) 1px, transparent 0);
+    background-size:32px 32px;
+    mask-image:linear-gradient(180deg, #000 0%, transparent 70%);
+    opacity:0.7;
+  }
+  main,header,footer{position:relative;z-index:1}
+
+  .pad{padding-left:var(--pad);padding-right:var(--pad)}
+
+  /* Pills */
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,0.03);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.04em;color:var(--ink-2);font-weight:400}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(213,244,90,0.18)}
+  .pill .swatch{width:18px;height:18px;border-radius:50%;background:var(--lime);display:inline-block}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:0.005em;border:1px solid transparent;transition:transform .2s, background .2s, color .2s, border-color .2s;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--lime);color:#0A0A0F;border-color:var(--lime)}
+  .btn-primary:hover{background:#02800C;border-color:#02800C;color:#fff;color:#0A0A0F;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+  .btn-ghost:hover{border-color:var(--ink);background:rgba(255,255,255,0.04)}
+  .btn .pip{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,0.18);display:inline-grid;place-items:center}
+  .btn-ghost .pip{background:rgba(255,255,255,0.06)}
+
+  /* ============ NAV ============ */
+  .nav{position:relative;z-index:100;margin:14px auto 0;max-width:var(--maxw);display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 22px;background:transparent;border:0}
+  .nav .logo{font-family:"Poppins";font-weight:700;font-size:18px;letter-spacing:-0.04em;display:flex;align-items:center;gap:8px}
+  .nav .logo .ldot{width:8px;height:8px;border-radius:2px;background:var(--lime);transform:rotate(45deg)}
+  .nav-links{display:flex;gap:4px;font-size:13.5px;color:var(--ink-2)}
+  .nav-links a{padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--ink);background:transparent}
+  .nav .cta{display:flex;align-items:center;gap:8px}
+  .nav .login{padding:10px 14px;font-size:13px;color:var(--ink-2)}
+  .nav .login:hover{color:var(--ink)}
+  .nav .apply{padding:10px 16px 10px 18px;border-radius:999px;background:var(--lime);color:#0A0A0F;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+  .nav .apply .pip{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.18);display:inline-grid;place-items:center}
+
+  /* Dropdown — AI Driven Solutions (mega-menu) */
+  .nav-links .has-menu{position:relative}
+  .nav-links .has-menu>a{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .nav-links .has-menu>a::after{content:"";width:6px;height:6px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(45deg) translateY(-1px);opacity:0.6;transition:transform .25s cubic-bezier(.4,0,.2,1)}
+  .nav-links .has-menu:hover>a::after,.nav-links .has-menu:focus-within>a::after{transform:rotate(225deg) translateY(-1px);opacity:1;color:var(--lime)}
+  .nav-links .has-menu:hover>a,.nav-links .has-menu:focus-within>a{color:var(--ink)}
+  .nav-menu{
+    position:absolute;top:100%;left:50%;
+    transform:translate(-50%,12px) scale(0.96);
+    opacity:0;visibility:hidden;
+    width:560px;padding:14px;margin-top:10px;
+    background:linear-gradient(180deg,rgba(17,24,39,0.94),rgba(11,18,32,0.96));
+    backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);
+    border:1px solid var(--line-2);border-radius:20px;
+    box-shadow:0 28px 64px -16px rgba(0,0,0,0.55),0 2px 0 rgba(86,217,96,0.10) inset,0 0 0 1px rgba(255,255,255,0.04) inset;
+    display:grid;grid-template-columns:1fr 1fr;gap:4px;z-index:120;
+    transition:transform .25s cubic-bezier(.4,0,.2,1),opacity .2s ease,visibility .2s;
+  }
+  [data-theme="light"] .nav-menu{
+    background:linear-gradient(180deg,rgba(255,255,255,0.96),rgba(244,255,246,0.98));
+    border-color:rgba(17,24,39,0.10);
+    box-shadow:0 28px 64px -16px rgba(11,18,32,0.18),0 2px 0 rgba(86,217,96,0.10) inset,0 0 0 1px rgba(17,24,39,0.04) inset;
+  }
+  .nav-menu::before{
+    content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);
+    width:14px;height:14px;background:inherit;
+    border-left:1px solid var(--line-2);border-top:1px solid var(--line-2);border-radius:3px 0 0 0;
+  }
+  [data-theme="light"] .nav-menu::before{border-color:rgba(17,24,39,0.10)}
+  .nav-menu::after{content:"";position:absolute;top:-16px;left:0;right:0;height:16px}
+  .nav-links .has-menu:hover .nav-menu,.nav-links .has-menu:focus-within .nav-menu{
+    opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);
+  }
+  .nav-menu a{
+    display:grid;grid-template-columns:36px 1fr;align-items:center;gap:12px;
+    padding:12px 14px;border-radius:12px;font-size:13.5px;color:var(--ink-2);
+    position:relative;transition:background .2s,color .2s,transform .2s;
+  }
+  .nav-menu a .nm-ico{width:36px;height:36px;border-radius:10px;background:rgba(86,217,96,0.10);color:var(--lime);display:grid;place-items:center;flex-shrink:0;transition:background .2s,transform .2s}
+  .nav-menu a .nm-ico svg{width:18px;height:18px;display:block}
+  .nav-menu a .nm-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .nav-menu a .nm-t{font-size:13.5px;font-weight:500;color:var(--ink);letter-spacing:-0.005em;line-height:1.25}
+  .nav-menu a .nm-d{font-size:11.5px;color:var(--ink-3);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-menu a:hover{background:rgba(86,217,96,0.06);color:var(--ink)}
+  .nav-menu a:hover .nm-ico{background:rgba(86,217,96,0.20);transform:scale(1.06) rotate(-3deg)}
+  .nav-menu a:hover .nm-t{color:var(--lime)}
+  [data-theme="light"] .nav-menu a:hover{background:rgba(86,217,96,0.08)}
+  .nav-menu .nm-footer{
+    grid-column:1/-1;margin-top:8px;padding:14px;
+    background:rgba(86,217,96,0.06);border:1px solid rgba(86,217,96,0.18);border-radius:12px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .nav-menu .nm-footer .l{display:flex;flex-direction:column;gap:2px}
+  .nav-menu .nm-footer .t{font-size:12.5px;font-weight:500;color:var(--ink);letter-spacing:-0.005em}
+  .nav-menu .nm-footer .d{font-size:11px;color:var(--ink-3);letter-spacing:0.06em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+  .nav-menu .nm-footer a{padding:8px 14px;border-radius:999px;background:var(--lime);color:#0A0A0F;font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:6px;grid-template-columns:none}
+  .nav-menu .nm-footer a:hover{transform:translateY(-1px) scale(1.02);background:#67E371}
+  .nav-menu .nm-footer a svg{width:10px;height:10px}
+  @media(max-width:980px){.nav-menu{width:min(92vw,520px)}}
+  @media(max-width:880px){.nav-links{display:none}}
+
+  /* ============ HERO ============ */
+  .hero{padding:clamp(160px,18vh,260px) var(--pad) clamp(140px,16vh,220px);position:relative;overflow:hidden;isolation:isolate}
+  .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .hero-bg video{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,0.55) 0%,rgba(11,18,32,0.35) 40%,rgba(11,18,32,0.96) 100%),radial-gradient(80% 60% at 50% 0%, rgba(86,217,96,0.18), transparent 60%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:0;max-width:var(--maxw);margin:0 auto;position:relative}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .hero h1{max-width:14ch}
+  .hero h1 .rocket{display:inline-block;transform:translateY(-0.05em)}
+  .hero-sub{font-size:clamp(16px,1.3vw,19px);color:var(--ink-2);max-width:54ch;margin-top:24px}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:48px}
+  .hero-actions .price{color:#FFC857;font-family:"Caveat",cursive;font-size:32px;font-weight:600;letter-spacing:0.01em;transform:rotate(-3deg) translateY(2px);display:inline-block;margin-left:6px}
+  .hero-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;margin-top:80px;padding-top:36px;border-top:1px solid var(--line)}
+  .hero-meta .item .k{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3)}
+  .hero-meta .item .v{margin-top:8px;font-size:15px;color:var(--ink)}
+  .press-band{padding:0 var(--pad)}
+  .press-marquee{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .press-track{display:flex;align-items:center;gap:80px;width:max-content;animation:pressScroll 38s linear infinite}
+  .press-track:hover{animation-play-state:paused}
+  .press-track img{flex-shrink:0;height:20px;width:auto;object-fit:contain;opacity:0.6;filter:brightness(0) invert(1);transition:opacity .25s,filter .25s}
+  .press-track img:hover{opacity:1;filter:brightness(0) invert(1)}
+  @keyframes pressScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(max-width:760px){.press-track{gap:56px}.press-track img{height:16px}}
+
+  /* ============ STATS BAND ============ */
+  .stats{padding:80px var(--pad);border-top:1px solid var(--line)}
+  .stats-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .stat{position:relative;display:flex;flex-direction:column;gap:18px}
+  .stat .n{font-family:"Poppins",sans-serif;font-size:clamp(48px,5vw,84px);font-weight:400;letter-spacing:-0.04em;line-height:1;color:var(--ink)}
+  .stat .row{display:flex;align-items:center;gap:14px}
+  .stat .ico{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center}
+  .stat .ico svg{width:100%;height:100%;display:block}
+  .stat .ico svg *{stroke:#4B4B4B !important;fill:transparent !important}
+  .stat .l{font-family:"Poppins",sans-serif;font-size:14px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink);font-weight:500;line-height:1.2}
+  @media(max-width:900px){.stats-inner{grid-template-columns:repeat(2,1fr);gap:48px 32px}}
+  @media(max-width:520px){.stats-inner{grid-template-columns:1fr}}
+
+  /* ============ MARQUEE ============ */
+  .marquee{padding:36px var(--pad);overflow:hidden;position:relative;margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:140px;z-index:2;pointer-events:none}
+  .marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+  .marquee::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+  .marquee-track{display:flex;gap:48px;white-space:nowrap;animation:scroll 42s linear infinite;align-items:center}
+  .marquee-item{display:inline-flex;align-items:center;gap:48px;font-family:"Poppins";font-weight:500;font-size:24px;color:var(--ink-2);letter-spacing:-0.015em}
+  .marquee-item::after{content:"✦";color:var(--lime);font-size:14px;margin-left:48px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ============ AI TRAINING ============ */
+  .sec{padding:clamp(80px,10vh,140px) var(--pad)}
+  .sec-inner{max-width:var(--maxw);margin:0 auto}
+  .sec-head{margin-bottom:64px;display:block;max-width:60%}
+  @media(max-width:900px){.sec-head{max-width:100%}}
+  .sec-head .label{display:none}
+  .label{display:none !important}
+  .sec-head h2{margin:0}
+
+  .ai-bento{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+  .ai-bento>div{padding:48px 44px;border:1px solid var(--line);border-radius:var(--r-l);background:linear-gradient(180deg,var(--surface),var(--bg-1));position:relative;overflow:hidden}
+  .ai-bento>div::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 100% 0%,rgba(213,244,90,0.06),transparent 60%);pointer-events:none}
+  .ai-main h3{font-size:clamp(28px,3vw,42px);margin:18px 0 20px;letter-spacing:-0.025em;line-height:1.05;max-width:18ch}
+  .ai-main .sub{font-size:16px;color:var(--ink-2);margin-bottom:16px;max-width:55ch}
+  .ai-main .body{font-size:14.5px;color:var(--ink-3);margin-bottom:36px;max-width:55ch}
+  .ai-main .note{margin-top:16px;font-size:17px;color:var(--ink-3)}
+  .ai-clock{display:flex;flex-direction:column;justify-content:space-between;min-height:380px;background:#EFEFEF !important;color:#000;border-color:rgba(0,0,0,0.10) !important}
+  .ai-clock::after{display:none !important}
+  .ai-clock .kicker{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(0,0,0,0.55) !important}
+  .ai-clock .cd-unit{background:#fff;border:1px solid rgba(0,0,0,0.10);color:#000}
+  .ai-clock .cd-unit .cd-num{color:#000}
+  .ai-clock .cd-unit .cd-lbl{color:rgba(0,0,0,0.55)}
+  .ai-clock .cd-unit:hover{background:var(--lime);border-color:var(--lime);color:#0A0A0F}
+  .ai-clock .cd-unit:hover .cd-num{color:#0A0A0F}
+  .ai-clock .cd-unit:hover .cd-lbl{color:rgba(0,0,0,0.6)}
+  .ai-clock .cd-sep{color:rgba(0,0,0,0.35)}
+  .countdown{display:flex;align-items:flex-end;gap:14px;margin:24px 0}
+  .cd-unit{flex:1;padding:24px 16px;border-radius:var(--r-m);background:rgba(255,255,255,0.025);border:1px solid var(--line);text-align:center;transition:all .3s}
+  .cd-unit:hover{background:var(--lime);border-color:var(--lime);color:#0A0A0F;transform:translateY(-2px)}
+  .cd-unit:hover .cd-lbl{color:rgba(0,0,0,0.6)}
+  .cd-num{font-family:"Poppins";font-weight:500;font-size:clamp(40px,4.4vw,68px);letter-spacing:-0.04em;line-height:0.95;font-variant-numeric:tabular-nums;display:block}
+  .cd-lbl{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3);margin-top:12px;display:block;transition:color .3s}
+  .cd-sep{font-size:28px;color:var(--ink-4);padding-bottom:8px}
+  @media(max-width:900px){.ai-bento{grid-template-columns:1fr}}
+
+  /* ============ MAXIMIZE / BENTO ============ */
+  .maximize-section{background:#FFFFFF}
+  .why-section{background:#FFFFFF}
+  .why-section .sec-head .label{color:#6B7280}
+  .why-section .sec-head h2{color:#0A0A0F}
+  .why-section .sec-head h2 em{color:#1E7A35}
+  .why-section p{color:#374151}
+  .why-section .why-viewport{background:#FFFFFF;border-color:rgba(17,24,39,0.10)}
+  .why-section .why-cell{background:#FFFFFF;border-right-color:rgba(17,24,39,0.10)}
+  .why-section .why-cell:hover{background:#F4F4F5}
+  .why-section .why-cell h3{color:#0A0A0F}
+  .why-section .why-cell p{color:#4B5563}
+  .why-section .why-cell .wi{background:rgba(30,122,53,0.08);border-color:rgba(30,122,53,0.22);color:#1E7A35}
+  .why-section .why-cell:hover .wi{background:rgba(30,122,53,0.14);border-color:rgba(30,122,53,0.4)}
+  .why-section .why-dot{background:rgba(17,24,39,0.15)}
+  .why-section .why-dot.active{background:#1E7A35}
+  .why-section .why-arr{border-color:rgba(17,24,39,0.18);color:#374151}
+  .why-section .why-arr:hover:not(:disabled){border-color:#1E7A35;color:#1E7A35;background:rgba(30,122,53,0.06)}
+  .maximize-section .sec-inner{max-width:var(--maxw);margin:0 auto}
+  .maximize-section .sec-head .label{color:#6B7280}
+  .maximize-section .sec-head h2{color:#0A0A0F}
+  .maximize-section .sec-head h2 em{color:#1E7A35}
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+  .bento .card{padding:36px;border:0;border-radius:var(--r-l);background:linear-gradient(180deg,var(--surface),var(--bg-1));position:relative;overflow:hidden;transition:border-color .25s, transform .25s}
+  .bento .card:hover{transform:translateY(-3px)}
+  .bento .card h3{font-size:clamp(22px,2vw,30px);margin-bottom:14px;max-width:18ch}
+  .bento .card p{font-size:14.5px;color:var(--ink-2)}
+  .bento .span-4{grid-column:span 4}
+  .bento .span-3{grid-column:span 3}
+  .bento .span-2{grid-column:span 2}
+  .bento .span-6{grid-column:span 6}
+  /* Orbital infographic */
+  .span-6 .card-split{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  @media(max-width:900px){.span-6 .card-split{grid-template-columns:1fr;gap:36px}}
+  .orbit-card{position:relative;aspect-ratio:1;background:#0E1320;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center}
+  .orbit-card::after{content:"10X / STRATEGY";position:absolute;left:20px;bottom:16px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:0.22em;color:rgba(255,255,255,0.35)}
+  .orbit-svg{width:88%;height:88%;display:block}
+  /* light-card variant — orbit panel matches the card background */
+  .light-card .orbit-card{background:#f5f5f5;border-color:rgba(17,24,39,0.10)}
+  .light-card .orbit-card::after{color:rgba(17,24,39,0.40)}
+  .light-card .orbit-ring{stroke:rgba(17,24,39,0.14)}
+  .orbit-ring{fill:none;stroke:rgba(255,255,255,0.14);stroke-width:1}
+  .orbit-core{fill:#56D960}
+  .orbit-core-glow{fill:#56D960;opacity:0.18;animation:orbitPulse 2.8s ease-in-out infinite}
+  @keyframes orbitPulse{0%,100%{transform:scale(1);opacity:0.18}50%{transform:scale(1.4);opacity:0}}
+  .orbit-dot{fill:#56D960}
+  .orbit-dot.muted{fill:#9b8231}
+  .orbit-spin{transform-box:view-box;transform-origin:0 0;animation:orbitSpin var(--spin,18s) linear infinite}
+  .orbit-spin.rev{animation-direction:reverse}
+  @keyframes orbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  @media(max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.bento .span-4,.bento .span-3,.bento .span-2,.bento .span-6{grid-column:span 2}}
+  @media(max-width:600px){.bento{grid-template-columns:1fr}.bento .span-4,.bento .span-3,.bento .span-2,.bento .span-6{grid-column:span 1}}
+
+  .card-chart{margin-top:32px;padding:24px;background:rgba(255,255,255,0.02);border:1px solid var(--line);border-radius:var(--r-m);min-height:200px}
+  .card-cta{margin-top:32px;display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--lime);padding-bottom:4px;border-bottom:1px solid rgba(213,244,90,0.3)}
+  .card-cta:hover{border-bottom-color:var(--lime)}
+
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .badge-row .b{padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,0.03);font-size:12.5px;color:var(--ink-2)}
+
+  /* ============ LOCAL ============ */
+  .local{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:stretch}
+  @media(max-width:900px){.local{grid-template-columns:1fr}}
+  .local-card{padding:48px;border:1px solid var(--line);border-radius:var(--r-l);background:linear-gradient(180deg,var(--surface),var(--bg-1));position:relative;overflow:hidden}
+  .local-card.dark{background:var(--lime);color:#0A0A0F;border-color:var(--lime)}
+  .local-card.dark h3,.local-card.dark p{color:#0A0A0F}
+  .local-card.dark p{opacity:.75}
+  .local-card.dark .label{color:rgba(0,0,0,0.55)!important}
+  .local-mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+  .local-mini .m{padding:24px 20px;background:rgba(0,0,0,0.06);border-radius:var(--r-m)}
+  .local-mini .m .n{font-size:clamp(36px,3.6vw,52px);font-weight:500;letter-spacing:-0.04em;line-height:0.95}
+  .local-mini .m p{font-size:12.5px;margin-top:10px;color:rgba(0,0,0,0.65);max-width:none}
+  .local-card .label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:20px}
+
+  /* ============ CASE STUDIES ============ */
+  .cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  @media(max-width:800px){.cases-grid{grid-template-columns:1fr}}
+  .case{padding:36px;border:1px solid var(--line);border-radius:var(--r-l);background:linear-gradient(180deg,var(--surface),var(--bg-1));transition:all .3s;cursor:pointer;position:relative;overflow:hidden}
+  .case:hover{border-color:var(--lime);transform:translateY(-4px)}
+  .case:hover::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,rgba(213,244,90,0.08),transparent 60%);pointer-events:none}
+  .case-num{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.18em;color:var(--ink-3);margin-bottom:24px}
+  .case h3{margin-bottom:14px}
+  .case p{font-size:14.5px;color:var(--ink-2)}
+  .case-meta{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:24px;border-top:1px solid var(--line)}
+  .case-meta .m .v{font-size:24px;font-weight:500;letter-spacing:-0.02em;color:var(--lime)}
+  .case-meta .m .k{font-size:11px;color:var(--ink-3);margin-top:6px}
+
+  /* ============ WHY DIFFERENT — Carousel ============ */
+  .why-wrap{position:relative}
+  .why-viewport{overflow:hidden;border:1px solid var(--line);border-radius:var(--r-l);background:var(--bg)}
+  .why-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1);will-change:transform}
+  .why-cell{flex:0 0 calc(100%/3);padding:48px 40px;background:var(--bg);transition:background .3s;min-height:300px;display:flex;flex-direction:column;border-right:1px solid var(--line);box-sizing:border-box}
+  .why-cell:last-child{border-right:0}
+  .why-cell:hover{background:var(--surface)}
+  .why-cell .num{display:none}
+  .why-cell .wi{width:44px;height:44px;border-radius:12px;background:rgba(86,217,96,0.08);border:1px solid rgba(86,217,96,0.22);display:grid;place-items:center;margin-bottom:24px;color:#56D960;transition:background .25s,border-color .25s}
+  .why-cell:hover .wi{background:rgba(86,217,96,0.14);border-color:rgba(86,217,96,0.4)}
+  .why-cell .wi svg{width:22px;height:22px;display:block}
+  .why-cell h3{margin-bottom:18px;font-size:22px;letter-spacing:-0.02em;line-height:1.2}
+  .why-cell p{font-size:14.5px;color:var(--ink-2);line-height:1.65}
+  .why-controls{display:flex;align-items:center;justify-content:space-between;margin-top:32px;gap:24px}
+  .why-dots{display:flex;gap:8px}
+  .why-dot{width:32px;height:4px;border-radius:2px;background:var(--line-2);border:0;cursor:pointer;padding:0;transition:background .25s,width .25s}
+  .why-dot.active{background:#56D960;width:48px}
+  .why-arrows{display:flex;gap:10px}
+  .why-arr{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;transition:all .25s}
+  .why-arr:hover:not(:disabled){border-color:#56D960;color:#56D960;background:rgba(86,217,96,0.05)}
+  .why-arr:disabled{opacity:0.3;cursor:not-allowed}
+  .why-arr svg{width:16px;height:16px}
+  @media(max-width:900px){.why-cell{flex:0 0 calc(100%/2);padding:36px 28px}}
+  @media(max-width:600px){.why-cell{flex:0 0 100%;padding:32px 24px}}
+
+  /* ============ CHALLENGE TABS — Simple ============ */
+  .challenge{display:grid;grid-template-columns:420px 1fr;gap:0;background:transparent;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  @media(max-width:900px){.challenge{grid-template-columns:1fr;border-radius:14px}}
+  .ctabs{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+  @media(max-width:900px){.ctabs{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:12px}.ctabs::-webkit-scrollbar{display:none}}
+  .ctab{background:transparent;border:0;text-align:left;padding:22px 22px;display:flex;align-items:center;gap:18px;border-radius:10px;cursor:pointer;color:var(--ink-2);font-family:inherit;font-size:14.5px;line-height:1.4;transition:color .2s,background .2s;width:100%;white-space:normal}
+  .ctab .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3);letter-spacing:0.06em;width:20px;flex-shrink:0;transition:color .2s}
+  .ctab .lbl{font-weight:500;flex:1;letter-spacing:-0.005em;text-align:left}
+  .ctab .ar{margin-left:auto;color:var(--ink-3);opacity:0;transition:opacity .2s;flex-shrink:0;width:14px;height:14px}
+  .ctab:hover{background:rgba(255,255,255,0.03);color:var(--ink)}
+  .ctab:hover .ar{opacity:0.5}
+  .ctab.active{background:rgba(86,217,96,0.08);color:var(--ink)}
+  .ctab.active .n{color:#56D960}
+  .ctab.active .ar{opacity:1;color:#56D960}
+  .cpane{display:none;padding:44px 48px}
+  @media(max-width:900px){.cpane{padding:32px 24px}}
+  .cpane.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .cpane .pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;background:transparent;border:1px solid var(--line-2);color:var(--ink-2);border-radius:999px;font-size:11px;font-family:"JetBrains Mono",monospace;letter-spacing:0.1em;text-transform:uppercase;font-weight:500}
+  .cpane .pill .dot{width:6px;height:6px;border-radius:50%;background:#56D960}
+  .cpane h3{font-size:clamp(24px,2.4vw,32px);margin:18px 0 18px;letter-spacing:-0.025em;line-height:1.15;max-width:22ch;font-weight:500}
+  .cpane h3 em{font-style:normal;color:#56D960;font-weight:500}
+  .cpane > p{font-size:15px;line-height:1.7;margin-bottom:28px;max-width:62ch;color:var(--ink-2)}
+  .cpane ul{margin:0 0 32px;display:grid;gap:8px;padding:0;list-style:none}
+  .cpane li{display:flex;align-items:center;gap:14px;padding:14px 18px;background:transparent;border:1px solid var(--line);border-radius:10px;font-size:14.5px;color:var(--ink);line-height:1.4;transition:border-color .2s}
+  .cpane li:hover{border-color:var(--line-2)}
+  .cpane li::before{content:"+";color:#56D960;font-weight:500;font-size:16px;flex-shrink:0;width:auto;height:auto;background:none;border:0}
+
+  /* ============ TESTIFY ============ */
+  .testify{padding:clamp(80px,10vh,140px) var(--pad);position:relative}
+  .testify-inner{max-width:var(--maxw);margin:0 auto;padding:64px;background:#EFEFEF;color:#000;border:1px solid rgba(0,0,0,0.10);border-radius:var(--r-xl);position:relative;overflow:hidden}
+  .testify-inner::before{display:none}
+  .testify h5{color:rgba(0,0,0,0.55) !important}
+  .testify h2{color:#000}
+  .testify ul li{color:#000 !important}
+  .testify ul li::before{color:#02800C !important}
+  .testify .qs{border-color:rgba(0,0,0,0.18) !important}
+  .testify .qs .q{border-color:rgba(0,0,0,0.10) !important}
+  .testify .qs .q .n{color:#000}
+  .testify .qs .q .n em{color:#02800C !important}
+  .testify .qs .q .l{color:rgba(0,0,0,0.55) !important}
+  .testify-inner::before{content:"";position:absolute;inset:-50% -10% auto auto;width:600px;height:600px;background:radial-gradient(circle,rgba(213,244,90,0.18),transparent 60%);pointer-events:none;filter:blur(60px);display:none}
+  .testify-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;position:relative}
+  @media(max-width:900px){.testify-grid{grid-template-columns:1fr}.testify-inner{padding:40px 28px}}
+  .testify h2{font-size:clamp(28px,3vw,42px);margin-bottom:32px;max-width:18ch}
+  .testify ul{display:grid;gap:14px}
+  .testify ul li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:var(--ink)}
+  .testify ul li::before{content:"→";color:var(--lime);font-size:14px;margin-top:4px}
+  .testify .qs{display:grid;gap:0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+  .testify .qs .q{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .testify .qs .q:last-child{border-bottom:0}
+  .testify .qs .q .n{font-size:clamp(38px,3.6vw,56px);font-weight:500;letter-spacing:-0.04em;line-height:1;color:var(--ink)}
+  .testify .qs .q .n em{color:var(--lime)}
+  .testify .qs .q .l{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-3);text-align:right}
+
+  /* ============ AUDIT ============ */
+  .audit{padding:clamp(80px,10vh,140px) var(--pad)}
+  .audit-card{max-width:var(--maxw);margin:0 auto;padding:64px;background:var(--lime);color:#0A0A0F;border-radius:var(--r-xl);display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+  @media(max-width:900px){.audit-card{grid-template-columns:1fr;padding:40px 28px}}
+  .audit-card .label{color:rgba(0,0,0,0.55)}
+  .audit-card h2{color:#0A0A0F;margin:16px 0 18px;max-width:18ch}
+  .audit-card p{color:rgba(0,0,0,0.7);max-width:50ch;margin-bottom:0}
+  .audit-form{display:flex;gap:10px;flex-wrap:wrap;padding:8px;background:rgba(0,0,0,0.85);border-radius:999px;max-width:560px;width:100%}
+  .audit-form input{flex:1;min-width:200px;padding:14px 20px;background:transparent;border:0;color:#fff;font-family:inherit;font-size:14px;outline:none}
+  .audit-form input::placeholder{color:rgba(255,255,255,0.4)}
+  .audit-form .btn{background:var(--lime);color:#0A0A0F;border-color:var(--lime);padding:12px 22px}
+  .audit-form .btn:hover{background:#02800C;border-color:#02800C;color:#fff;color:#0A0A0F}
+
+  /* ============ COMPARE ============ */
+  .compare-table{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--surface)}
+  .crow{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;border-bottom:1px solid var(--line);transition:background .2s}
+  .crow:last-child{border-bottom:0}
+  .crow:not(.head):hover{background:rgba(255,255,255,0.02)}
+  .crow>div{padding:24px;font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+  .crow.head>div{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-1);border-bottom:1px solid var(--line-2);font-weight:400}
+  .crow.head .ims{color:var(--lime)}
+  .crow .feat{color:var(--ink);font-weight:500}
+  .crow .ims{background:rgba(213,244,90,0.04);color:var(--ink)}
+  .crow .check,.crow .x{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0;font-size:12px}
+  .crow .check{background:var(--lime);color:#0A0A0F}
+  .crow .x{background:rgba(255,255,255,0.06);color:var(--ink-3);border:1px solid var(--line)}
+  @media(max-width:900px){.crow{grid-template-columns:1fr}.crow>div{border-bottom:1px solid var(--line);padding:18px 20px}.crow.head{display:none}.crow:not(.head) .feat{background:var(--bg-1);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3)}}
+
+  /* ============ FINAL CTA ============ */
+  .final{padding:clamp(80px,10vh,160px) var(--pad);position:relative}
+  .final-inner{max-width:var(--maxw);margin:0 auto;text-align:center;padding:96px 48px;border:1px solid var(--line-2);border-radius:var(--r-xl);background:linear-gradient(180deg,var(--surface),var(--bg-1));position:relative;overflow:hidden}
+  .final-inner::before{content:"";position:absolute;inset:auto -20% -50% -20%;height:600px;background:radial-gradient(ellipse at center,rgba(213,244,90,0.22),transparent 60%);pointer-events:none;filter:blur(20px)}
+  .final-inner>*{position:relative}
+  .final h2{font-size:clamp(40px,6vw,84px);margin:24px auto 24px;max-width:18ch}
+  .final h2 em{color:var(--lime)}
+  .final p{color:var(--ink-2);max-width:48ch;margin:0 auto 36px}
+  .final-note{margin-top:24px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3)}
+  .final .pill{margin-bottom:8px}
+
+  /* ============ FOOTER ============ */
+  footer{padding:80px var(--pad) 40px;border-top:1px solid var(--line)}
+  .foot-inner{max-width:var(--maxw);margin:0 auto}
+  .foot-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:48px;padding-bottom:64px;border-bottom:1px solid var(--line)}
+  @media(max-width:900px){.foot-top{grid-template-columns:1fr 1fr;gap:32px}}
+  @media(max-width:560px){.foot-top{grid-template-columns:1fr}}
+  .foot-brand .logo{font-family:"Poppins";font-weight:700;font-size:32px;letter-spacing:-0.04em;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .foot-brand .logo .ldot{width:10px;height:10px;background:var(--lime);transform:rotate(45deg);border-radius:2px}
+  .foot-brand p{font-size:14px;color:var(--ink-2);max-width:30ch}
+  .foot-col h5{margin-bottom:20px}
+  .foot-col ul li{padding:6px 0}
+  .foot-col a{font-size:14px;color:var(--ink-2);transition:color .15s}
+  .foot-col a:hover{color:var(--lime)}
+  .foot-locations{padding:48px 0;border-bottom:1px solid var(--line)}
+  .foot-locations h5{margin-bottom:32px}
+  .loc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+  @media(max-width:900px){.loc-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.loc-grid{grid-template-columns:1fr}}
+  .loc{font-size:13px;color:var(--ink-2);line-height:1.6}
+  .loc strong{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-bottom:6px}
+  .foot-bottom{padding-top:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.06em;color:var(--ink-3);text-transform:uppercase}
+  .foot-bottom .links{display:flex;gap:24px}
+  .foot-bottom .links a:hover{color:var(--lime)}
+  .socials{display:flex;gap:8px}
+  .social{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);display:inline-grid;place-items:center;color:var(--ink-2);transition:all .2s}
+  .social:hover{background:var(--lime);color:#0A0A0F;border-color:var(--lime)}
+
+  /* Background blob in hero */
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0}
+  .blob-1{width:480px;height:480px;top:-100px;right:-100px;background:radial-gradient(circle,rgba(213,244,90,0.18),transparent 60%)}
+  .blob-2{width:380px;height:380px;bottom:-100px;left:-50px;background:radial-gradient(circle,rgba(140,107,255,0.16),transparent 60%)}
+
+  /* ============ THEME TOGGLE ============ */
+  .theme-toggle{
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--line-2);background:transparent;
+    display:inline-grid;place-items:center;cursor:pointer;
+    color:var(--ink-2);transition:color .25s,border-color .25s,background .25s,transform .35s;
+    flex-shrink:0;font-family:inherit;
+  }
+  .theme-toggle:hover{color:var(--ink);border-color:var(--ink);background:rgba(127,127,127,0.06)}
+  .theme-toggle svg{width:16px;height:16px;display:block;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+  .theme-toggle .icon-sun{display:none}
+  .theme-toggle .icon-moon{display:block}
+  [data-theme="light"] .theme-toggle .icon-sun{display:block}
+  [data-theme="light"] .theme-toggle .icon-moon{display:none}
+
+  /* ============ LIGHT MODE ============ */
+  :root[data-theme="light"]{
+    --bg:#F4FFF6;
+    --bg-1:#FFFFFF;
+    --surface:#DDFBE5;
+    --surface-2:#C9F2D4;
+    --line:rgba(17,24,39,0.08);
+    --line-2:rgba(17,24,39,0.16);
+    --ink:#111827;
+    --ink-2:#374151;
+    --ink-3:#6B7280;
+    --ink-4:#9CA3AF;
+  }
+  [data-theme="light"] body::before{
+    background:
+      radial-gradient(60% 50% at 15% 5%, rgba(86,217,96,0.10), transparent 60%),
+      radial-gradient(55% 45% at 90% 10%, rgba(140,107,255,0.08), transparent 65%),
+      radial-gradient(70% 60% at 50% 100%, rgba(86,217,96,0.05), transparent 70%);
+  }
+  [data-theme="light"] body::after{
+    background-image:radial-gradient(circle at 1px 1px, rgba(10,10,15,0.05) 1px, transparent 0);
+  }
+  [data-theme="light"] .pill{background:rgba(10,10,15,0.03)}
+  [data-theme="light"] .btn-ghost:hover{background:rgba(10,10,15,0.04)}
+  [data-theme="light"] .btn-ghost .pip{background:rgba(10,10,15,0.06)}
+  [data-theme="light"] .ai-bento>div::after{background:radial-gradient(80% 60% at 100% 0%,rgba(86,217,96,0.08),transparent 60%)}
+  [data-theme="light"] .cd-unit{background:rgba(10,10,15,0.03)}
+  [data-theme="light"] .bento .card{background:linear-gradient(180deg,var(--surface),var(--bg-1))}
+  [data-theme="light"] .card-chart{background:rgba(10,10,15,0.025)}
+  [data-theme="light"] .badge-row .b{background:rgba(10,10,15,0.03)}
+  [data-theme="light"] .local-card{background:linear-gradient(180deg,var(--surface),var(--bg-1))}
+  [data-theme="light"] .case{background:linear-gradient(180deg,var(--surface),var(--bg-1))}
+  [data-theme="light"] .case:hover::before{background:radial-gradient(120% 80% at 100% 0%,rgba(86,217,96,0.10),transparent 60%)}
+  [data-theme="light"] .why-viewport{background:var(--bg-1)}
+  [data-theme="light"] .why-cell{background:var(--bg-1)}
+  [data-theme="light"] .why-cell:hover{background:var(--surface)}
+  [data-theme="light"] .ctab:hover{background:rgba(10,10,15,0.04)}
+  [data-theme="light"] .ctab.active{background:rgba(86,217,96,0.10)}
+  [data-theme="light"] .crow:not(.head):hover{background:rgba(10,10,15,0.02)}
+  [data-theme="light"] .crow .ims{background:rgba(86,217,96,0.08)}
+  [data-theme="light"] .crow .x{background:rgba(10,10,15,0.05);border-color:var(--line)}
+  [data-theme="light"] .final-inner{background:linear-gradient(180deg,var(--bg-1),var(--surface))}
+  [data-theme="light"] .testify-inner{background:#EFEFEF;border-color:rgba(0,0,0,0.10)}
+  [data-theme="light"] .press-track img{filter:brightness(0)}
+  [data-theme="light"] .press-track img:hover{filter:brightness(0)}
+  [data-theme="light"] .stat .ico svg *{stroke:#8A8A95 !important}
+  [data-theme="light"] .hero-bg::after{
+    background:linear-gradient(180deg,rgba(244,255,246,0.35) 0%,rgba(244,255,246,0.55) 40%,rgba(244,255,246,0.96) 100%),radial-gradient(80% 60% at 50% 0%, rgba(86,217,96,0.12), transparent 60%);
+  }
+  [data-theme="light"] .marquee::before{background:linear-gradient(90deg,var(--bg),transparent)}
+  [data-theme="light"] .marquee::after{background:linear-gradient(-90deg,var(--bg),transparent)}
+  [data-theme="light"] .blob-1{background:radial-gradient(circle,rgba(86,217,96,0.16),transparent 60%)}
+  [data-theme="light"] .blob-2{background:radial-gradient(circle,rgba(140,107,255,0.12),transparent 60%)}
+  [data-theme="light"] .audit-form{background:rgba(10,10,15,0.88)}
+  [data-theme="light"] .compare-table{background:var(--bg-1)}
+  [data-theme="light"] .crow.head>div{background:var(--surface-2)}
+
+  /* ============ LIGHT WIDGET (accent) ============ */
+  .widget-light{
+    background:#EFEFEF !important;
+    color:#000 !important;
+    border-color:rgba(0,0,0,0.10) !important;
+  }
+  .widget-light h2, .widget-light h3, .widget-light h4, .widget-light h5,
+  .widget-light p, .widget-light .cd-num, .widget-light .cd-lbl,
+  .widget-light .kicker, .widget-light .card-cta{ color:#000 !important }
+  .widget-light em{ color:#02800C !important }
+  .widget-light .mono{ color:#02800C !important }
+  .widget-light .pill{
+    background:rgba(0,0,0,0.05) !important;
+    border-color:rgba(0,0,0,0.15) !important;
+    color:#000 !important;
+  }
+  .widget-light .pill .dot{ background:#02800C !important; box-shadow:0 0 0 4px rgba(2,128,12,0.18) !important }
+  .widget-light .badge-row .b{
+    background:rgba(0,0,0,0.04) !important;
+    border-color:rgba(0,0,0,0.16) !important;
+    color:#000 !important;
+  }
+  .widget-light .card-chart{
+    background:rgba(0,0,0,0.04) !important;
+    border-color:rgba(0,0,0,0.10) !important;
+  }
+  .widget-light .cd-unit{
+    background:rgba(0,0,0,0.04) !important;
+    border-color:rgba(0,0,0,0.10) !important;
+    color:#000 !important;
+  }
+  .widget-light .cd-unit:hover{ background:#02800C !important; color:#fff !important }
+  .widget-light .cd-unit:hover .cd-num, .widget-light .cd-unit:hover .cd-lbl{ color:#fff !important }
+  .widget-light .cd-sep{ color:rgba(0,0,0,0.35) !important }
+  .widget-light a.btn-primary{ background:#02800C !important; border-color:#02800C !important; color:#fff !important }
+  .widget-light a.btn-ghost{ background:transparent !important; color:#000 !important; border-color:rgba(0,0,0,0.25) !important }
+  /* Inline rgba(255,255,255,…) backgrounds inside widget-light → dark tint */
+  .widget-light [style*="rgba(255,255,255"]{
+    background:rgba(0,0,0,0.04) !important;
+    border-color:rgba(0,0,0,0.10) !important;
+  }
+
+  /* ============ NAVY WIDGET (accent) ============ */
+  .widget-navy{
+    background:#04A85D !important;
+    color:#fff !important;
+    border-color:rgba(255,255,255,0.22) !important;
+  }
+  .widget-navy h2, .widget-navy h3, .widget-navy h4, .widget-navy h5,
+  .widget-navy p, .widget-navy .cd-num, .widget-navy .cd-lbl,
+  .widget-navy .kicker, .widget-navy .card-cta{ color:#fff !important }
+  .widget-navy em{ color:var(--lime) !important }
+  .widget-navy .mono{ color:var(--lime) !important }
+  .widget-navy .pill{
+    background:rgba(255,255,255,0.10) !important;
+    border-color:rgba(255,255,255,0.22) !important;
+    color:#fff !important;
+  }
+  .widget-navy .pill .dot{ background:var(--lime) !important; box-shadow:0 0 0 4px rgba(86,217,96,0.22) !important }
+  .widget-navy .badge-row .b{
+    background:rgba(255,255,255,0.08) !important;
+    border-color:rgba(255,255,255,0.22) !important;
+    color:#fff !important;
+  }
+  .widget-navy .card-chart{
+    background:rgba(255,255,255,0.06) !important;
+    border-color:rgba(255,255,255,0.16) !important;
+  }
+  .widget-navy [style*="rgba(255,255,255"]{
+    background:rgba(255,255,255,0.06) !important;
+    border-color:rgba(255,255,255,0.16) !important;
+  }
+  .widget-navy a.card-cta{ color:#fff !important; border-bottom-color:rgba(255,255,255,0.45) !important }
+  .widget-navy a.card-cta:hover{ border-bottom-color:#fff !important }
+
+  /* ============ POSTER ACCENT WIDGETS ============ */
+  .widget-pink{ background:var(--poster-pink) !important; color:#fff !important; border-color:rgba(255,255,255,0.22) !important }
+  .widget-yellow{ background:var(--poster-yellow) !important; color:#1A1405 !important; border-color:rgba(0,0,0,0.12) !important }
+  .widget-blue{ background:var(--poster-blue) !important; color:#08303D !important; border-color:rgba(0,0,0,0.10) !important }
+  .widget-green{ background:var(--poster-green) !important; color:#06281A !important; border-color:rgba(0,0,0,0.10) !important }
+  .widget-cream{ background:var(--poster-cream) !important; color:#3A2E12 !important; border-color:rgba(0,0,0,0.10) !important }
+
+  /* dark-text poster widgets (yellow / blue / green / cream) */
+  .widget-yellow h2,.widget-yellow h3,.widget-yellow h4,.widget-yellow h5,.widget-yellow p,.widget-yellow .card-cta,
+  .widget-blue h2,.widget-blue h3,.widget-blue h4,.widget-blue h5,.widget-blue p,.widget-blue .card-cta,
+  .widget-green h2,.widget-green h3,.widget-green h4,.widget-green h5,.widget-green p,.widget-green .card-cta,
+  .widget-cream h2,.widget-cream h3,.widget-cream h4,.widget-cream h5,.widget-cream p,.widget-cream .card-cta{ color:inherit !important }
+  .widget-yellow em,.widget-blue em,.widget-green em,.widget-cream em{ color:#0A0A0F !important }
+  .widget-yellow p,.widget-blue p,.widget-green p,.widget-cream p{ opacity:0.82 }
+  .widget-yellow .pill,.widget-blue .pill,.widget-green .pill,.widget-cream .pill{ background:rgba(0,0,0,0.06) !important;border-color:rgba(0,0,0,0.15) !important;color:inherit !important }
+  .widget-yellow .pill .dot,.widget-blue .pill .dot,.widget-green .pill .dot,.widget-cream .pill .dot{ background:#0A0A0F !important;box-shadow:0 0 0 4px rgba(0,0,0,0.10) !important }
+  .widget-yellow .badge-row .b,.widget-blue .badge-row .b,.widget-green .badge-row .b,.widget-cream .badge-row .b{ background:rgba(0,0,0,0.06) !important;border-color:rgba(0,0,0,0.16) !important;color:inherit !important }
+  .widget-yellow .card-chart,.widget-blue .card-chart,.widget-green .card-chart,.widget-cream .card-chart{ background:rgba(0,0,0,0.06) !important;border-color:rgba(0,0,0,0.10) !important }
+  /* inner inline panels + mono numbers on dark-text poster widgets */
+  .widget-yellow [style*="rgba(255,255,255"],.widget-blue [style*="rgba(255,255,255"],.widget-green [style*="rgba(255,255,255"],.widget-cream [style*="rgba(255,255,255"]{ background:rgba(0,0,0,0.05) !important;border-color:rgba(0,0,0,0.10) !important }
+  .widget-yellow .mono,.widget-blue .mono,.widget-green .mono,.widget-cream .mono{ color:#0A0A0F !important }
+  .widget-yellow a.card-cta,.widget-blue a.card-cta,.widget-green a.card-cta,.widget-cream a.card-cta{ color:#0A0A0F !important;border-bottom-color:rgba(0,0,0,0.4) !important }
+
+  /* white-text poster widget (pink) */
+  .widget-pink h2,.widget-pink h3,.widget-pink h4,.widget-pink h5,.widget-pink p,.widget-pink .card-cta{ color:#fff !important }
+  .widget-pink em{ color:var(--poster-yellow) !important }
+  .widget-pink p{ opacity:0.88 }
+  .widget-pink .pill{ background:rgba(255,255,255,0.14) !important;border-color:rgba(255,255,255,0.28) !important;color:#fff !important }
+  .widget-pink .pill .dot{ background:var(--poster-yellow) !important;box-shadow:0 0 0 4px rgba(255,255,255,0.18) !important }
+  .widget-pink .badge-row .b{ background:rgba(255,255,255,0.12) !important;border-color:rgba(255,255,255,0.26) !important;color:#fff !important }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header style="padding:0 var(--pad);position:fixed;top:0;left:0;right:0;z-index:100">
+  <nav class="nav">
+    <a href="#" class="logo"><span class="ldot"></span>IMS<sup style="font-size:9px;color:var(--ink-3);font-weight:400;margin-left:2px">©</sup></a>
+    <div class="nav-links">
+      <a href="pages/aeo.html">AEO</a>
+      <a href="pages/10x-gro.html">10x Gro</a>
+      <div class="has-menu">
+        <a href="javascript:;" tabindex="0">AI Driven Solutions</a>
+                <div class="nav-menu" role="menu">
+          <a href="pages/ai-seo.html"><span class="nm-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M11 4a7 7 0 1 0 4.6 12.3l3.6 3.6 1.4-1.4-3.6-3.6A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" fill="currentColor"/></svg></span><span class="nm-body"><span class="nm-t">AI SEO &amp; Content</span><span class="nm-d">Page-one rankings, voice + AI search ready</span></span></a>
+          <a href="pages/ai-websites.html"><span class="nm-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h18M7 12h4M7 15h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="nm-body"><span class="nm-t">AI Websites &amp; Funnels</span><span class="nm-d">Conversion-first sites that close</span></span></a>
+          <a href="pages/ai-local.html"><span class="nm-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="nm-body"><span class="nm-t">AI Local Maps</span><span class="nm-d">Own the Google 3-Pack for your city</span></span></a>
+          <a href="pages/ai-ppc.html"><span class="nm-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M11 5L4 9v6l7 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 5l10-3v20l-10-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="nm-body"><span class="nm-t">AI Search &amp; Display Ads</span><span class="nm-d">Profit-based Google Ads, never CPC</span></span></a>
+          <a href="pages/ai-paid-social.html"><span class="nm-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="7" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M9 8l6-1M9 9l7 7" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="nm-body"><span class="nm-t">AI Paid Social Ads</span><span class="nm-d">Scroll-stopping creative, ROAS-tracked</span></span></a>
+          <a href="pages/ai-email.html"><span class="nm-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="nm-body"><span class="nm-t">AI Email Prospecting</span><span class="nm-d">Cold email that lands replies</span></span></a>
+          <a href="pages/ai-organic-social.html"><span class="nm-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="nm-body"><span class="nm-t">AI Organic Social</span><span class="nm-d">Platform-native content, shipped weekly</span></span></a>
+          <a href="pages/ai-retargeting.html"><span class="nm-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span class="nm-body"><span class="nm-t">AI Creative &amp; Retargeting</span><span class="nm-d">Win back the 97% who didn't convert</span></span></a>
+          <a href="pages/ai-reputation.html"><span class="nm-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 6 6.5.5-5 4.5 1.5 6.5L12 17l-5.5 3.5L8 14l-5-4.5 6.5-.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="nm-body"><span class="nm-t">AI Local Reputation</span><span class="nm-d">4.8★ ratings, on autopilot</span></span></a>
+          <div class="nm-footer">
+            <div class="l"><span class="t">Not sure where to start?</span><span class="d">// Talk to a strategist</span></div>
+            <a href="https://ims.net/apply?hsLang=en">Get an audit <svg viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <a href="pages/about.html">About</a>
+      <a href="pages/contact.html">Contact</a>
+      <a href="pages/pricing.html">Pricing</a>
+      <a href="pages/success-stories.html">Success Stories</a>
+    </div>
+    <div class="cta">
+      <button type="button" class="theme-toggle" aria-label="Toggle dark / light mode" title="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="#" class="login">Log in</a>
+      <a href="https://ims.net/apply?hsLang=en" class="apply">Apply
+        <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <video src="assets/hero-bg.mp4" autoplay muted loop playsinline preload="metadata"></video>
+  </div>
+  <div class="hero-grid">
+    <h1>10X Growth with <em>AI.</em><br><em>Scale Confidently.</em></h1>
+    <p class="hero-sub">Over the past two decades, we've honed our craft in driving business growth through lead generation and customer acquisition.</p>
+    <div class="hero-actions">
+      <a href="https://ims.net/apply" class="btn btn-primary">Schedule a 90 min deep dive
+        <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="#why" class="btn btn-ghost">Why work with us
+        <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <span class="price">($2,500 Value)</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="n">1.8M+</div>
+      <div class="row">
+        <span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14 L56 14 L40 36 L40 56 L24 50 L24 36 Z" stroke="#2E63E8"/><circle cx="50" cy="10" r="3" stroke="#FF7A3D"/><circle cx="58" cy="22" r="2.5" stroke="#F8C53A"/><path d="M14 6 L18 6 M16 4 L16 8" stroke="#56D960"/></svg></span>
+        <span class="l">Qualified Leads</span>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="n">750%</div>
+      <div class="row">
+        <span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="12" stroke="#FF7A3D"/><path d="M22 10 A12 12 0 0 1 34 22 L22 22 Z" stroke="#F8C53A"/><rect x="12" y="42" width="8" height="14" stroke="#2E63E8"/><rect x="24" y="36" width="8" height="20" stroke="#3FAE49"/><rect x="36" y="44" width="8" height="12" stroke="#56D960"/></svg></span>
+        <span class="l">Traffic Growth</span>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="n">100M+</div>
+      <div class="row">
+        <span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="38" width="10" height="18" stroke="#2E63E8"/><rect x="22" y="30" width="10" height="26" stroke="#3FAE49"/><rect x="36" y="22" width="10" height="34" stroke="#F8C53A"/><path d="M10 28 L26 22 L40 14 L52 8" stroke="#FF7A3D"/><path d="M48 6 L54 7 L53 13" stroke="#FF7A3D"/></svg></span>
+        <span class="l">Revenue Generated</span>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="n">800%</div>
+      <div class="row">
+        <span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke-width="5" stroke-linecap="butt"><circle cx="32" cy="32" r="22" stroke="#FF7A3D" stroke-dasharray="34 100"/><circle cx="32" cy="32" r="22" stroke="#3FAE49" stroke-dasharray="26 100" stroke-dashoffset="-36"/><circle cx="32" cy="32" r="22" stroke="#F8C53A" stroke-dasharray="22 100" stroke-dashoffset="-66"/><circle cx="32" cy="32" r="22" stroke="#2E63E8" stroke-dasharray="22 100" stroke-dashoffset="-90"/><circle cx="32" cy="32" r="7" stroke="#56D960" stroke-width="3"/></svg></span>
+        <span class="l">ROI in 1 Year</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AS FEATURED IN ============ -->
+<section class="press-band">
+  <div class="press-marquee" aria-label="As featured in">
+  <div class="press-track">
+    <img src="assets/press-forbes.png" alt="Forbes">
+    <img src="assets/press-entrepreneur.png" alt="Entrepreneur">
+    <img src="assets/press-fastcompany.png" alt="Fast Company">
+    <img src="assets/press-inc.png" alt="Inc.">
+    <img src="assets/press-fortune.png" alt="Fortune">
+    <img src="assets/press-huffpost.png" alt="HuffPost">
+    <img src="assets/press-grantcardone.png" alt="Grant Cardone">
+    <img src="assets/press-success.png" alt="Success">
+    <img src="assets/press-forbes.png" alt="">
+    <img src="assets/press-entrepreneur.png" alt="">
+    <img src="assets/press-fastcompany.png" alt="">
+    <img src="assets/press-inc.png" alt="">
+    <img src="assets/press-fortune.png" alt="">
+    <img src="assets/press-huffpost.png" alt="">
+    <img src="assets/press-grantcardone.png" alt="">
+    <img src="assets/press-success.png" alt="">
+  </div>
+  </div>
+</section>
+
+<!-- ============ AI TRAINING ============ -->
+<section class="sec" id="ai-training">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="label">Free AI Training</span>
+      <h2>How We 10X Sales Pipelines <em>in 90 Days.</em></h2>
+    </div>
+    <div class="ai-bento">
+      <div class="ai-main">
+        <span class="pill"><span class="dot"></span>On-demand · 38 min</span>
+        <h3>Without a big team, fancy tools, or endless content creation.</h3>
+        <p class="sub">Get On-Demand Access to Our Private AI Presentation That Shows You the Exact System We Use.</p>
+        <p class="body">A complete walkthrough of the acquisition + retention loop our senior strategists deploy across every IMS account.</p>
+        <a href="https://ims.net/apply?hsLang=en" class="btn btn-primary">Get Instant Access
+          <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <p class="note">Watch the AI Presentation Now</p>
+      </div>
+      <div class="ai-clock">
+        <span class="kicker">// next cohort closes in</span>
+        <div class="countdown" role="timer" aria-label="Live countdown">
+          <div class="cd-unit"><span class="cd-num" data-flip="hours">28</span><span class="cd-lbl">Hours</span></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><span class="cd-num" data-flip="minutes">51</span><span class="cd-lbl">Min</span></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><span class="cd-num" data-flip="seconds">47</span><span class="cd-lbl">Sec</span></div>
+        </div>
+        <span class="kicker" style="color:var(--ink-2)">Live training cohort · limited seats.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAXIMIZE / BENTO ============ -->
+<section class="sec maximize-section" id="services">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="label">Services we offer</span>
+      <h2>Maximize ROI. Maximize Growth. <em>Maximize Profits.</em></h2>
+    </div>
+    <div class="bento">
+      <div class="card span-4 widget-cream">
+        <span class="pill"><span class="dot"></span>Why IMS</span>
+        <h3 style="margin-top:24px">Unlock the full potential of your small business with IMS.</h3>
+        <p>Our seasoned team of senior marketers is dedicated to enhancing your online presence, boosting revenue, and optimizing conversions. With 20 years of expertise in lead generation and customer acquisition, we've honed our skills to drive targeted web traffic and ensure optimal conversions.</p>
+        <p style="margin-top:18px">Experience the impact of our integrated digital strategies. Leveraging our proficiency in search engine optimization, pay-per-click, social media, email, video, and content marketing, we ensure your campaigns thrive while you focus on closing deals.</p>
+        <a href="https://ims.net/apply?hsLang=en" class="card-cta">Schedule a 90 min deep dive →</a>
+      </div>
+      <div class="card span-2 widget-pink">
+        <span class="pill"><span class="dot"></span>Revenue</span>
+        <h3 style="margin-top:24px">+312% growth.</h3>
+        <p>Compounded results across paid + organic, Q1–Q4.</p>
+        <div class="card-chart">
+          <svg viewBox="0 0 240 160" width="100%" height="160" fill="none">
+            <g stroke="#fff" stroke-opacity="0.3"><line x1="20" y1="40" x2="220" y2="40"/><line x1="20" y1="80" x2="220" y2="80"/><line x1="20" y1="120" x2="220" y2="120"/></g>
+            <path d="M20 130 L60 110 L100 95 L140 65 L180 45 L220 22" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 130 L60 110 L100 95 L140 65 L180 45 L220 22 L220 140 L20 140 Z" fill="#fff" fill-opacity="0.12"/>
+            <circle cx="220" cy="22" r="5" fill="#FBBD09"/>
+            <circle cx="220" cy="22" r="11" fill="#FBBD09" fill-opacity="0.3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card span-3 widget-blue">
+        <image-slot id="full-stack-growth" style="display:block;width:calc(100% + 72px);height:180px;margin:-36px -36px 0;border-radius:0" shape="rect" placeholder="Drop a channels / growth image"></image-slot>
+        <span class="pill" style="margin-top:28px"><span class="dot"></span>Channels</span>
+        <h3 style="margin-top:24px">Full-stack growth.</h3>
+        <p>Integrated digital strategies across every channel your customers actually use.</p>
+        <div class="badge-row">
+          <span class="b">SEO</span>
+          <span class="b">PPC</span>
+          <span class="b">Social</span>
+          <span class="b">Email</span>
+          <span class="b">Video</span>
+          <span class="b">Content</span>
+          <span class="b">Local SEO</span>
+          <span class="b">CRO</span>
+        </div>
+      </div>
+      <div class="card span-3 widget-yellow">
+        <span class="pill"><span class="dot"></span>Process</span>
+        <h3 style="margin-top:24px">Tailored, never templated.</h3>
+        <p>Personalized solutions to your business goals. No cookie-cutter playbooks — only strategies engineered for your numbers.</p>
+        <div style="margin-top:32px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(255,255,255,0.025);border:1px solid var(--line);border-radius:var(--r-s);font-size:14px"><span class="mono" style="color:var(--lime);font-size:11px">01</span><span>Strategy & audit</span></div>
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(255,255,255,0.025);border:1px solid var(--line);border-radius:var(--r-s);font-size:14px"><span class="mono" style="color:var(--lime);font-size:11px">02</span><span>Build & deploy</span></div>
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(255,255,255,0.025);border:1px solid var(--line);border-radius:var(--r-s);font-size:14px"><span class="mono" style="color:var(--lime);font-size:11px">03</span><span>Measure & 10x</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCAL SEARCH ============ -->
+<section class="sec" id="local-search">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="label">Local search</span>
+      <h2>Drive more local search traffic <em>to your business.</em></h2>
+    </div>
+    <div class="local">
+      <div class="local-card">
+        <div class="label">// the problem</div>
+        <h3 style="font-size:clamp(22px,2vw,30px);margin-bottom:18px">Unlock your local business's potential.</h3>
+        <p>A free audit that reveals how you stack up against competitors, paving the way to become the industry leader in your community. With IMS's unique SEO service, targeting both Google Maps and organic search, you can enjoy guaranteed visibility improvements — leading to a consistent influx of qualified leads and customers, all within weeks—not months.</p>
+        <a href="https://ims.net/apply?hsLang=en" class="btn btn-primary" style="margin-top:36px">Learn How to Dominate Locally
+          <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+      <div class="local-card dark">
+        <div class="label">// the proof</div>
+        <h3 style="font-size:clamp(22px,2vw,30px);margin-bottom:14px;color:#0A0A0F">Local search drives qualified leads.</h3>
+        <p>Position your business where customers are actively searching — with proven engagement and conversion metrics.</p>
+        <div class="local-mini">
+          <div class="m"><div class="n">44%</div><p>of all local searches click on Google Maps to find businesses.</p></div>
+          <div class="m"><div class="n">50%</div><p>of marketers report mobile devices drive more than half their annual traffic.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="sec" id="cases" style="display:none">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="label">Case Studies</span>
+      <h2>Real outcomes from <em>real partnerships.</em></h2>
+    </div>
+    <div class="cases-grid">
+      <div class="case">
+        <div class="case-num">01 / 04 — Home Mortgage Loans</div>
+        <h3>Mortgage funnel rebuilt around Facebook acquisition.</h3>
+        <p>10–20 New Clients per Month Through Facebook Ads · Avg. $34 per Lead · 20% Brand Recall &amp; Increase In Reach · 50% Leads Converted in Live Demo Session.</p>
+        <div class="case-meta">
+          <div class="m"><div class="v">10–20</div><div class="k">New clients / mo</div></div>
+          <div class="m"><div class="v">$34</div><div class="k">Avg. cost per lead</div></div>
+          <div class="m"><div class="v">50%</div><div class="k">Demo → close</div></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-num">02 / 04 — 3D Printing Technologies</div>
+        <h3>From stagnant traffic to a fully booked pipeline.</h3>
+        <p>10–20 New Clients per Month Through Facebook Ads · Avg. $34 per Lead · 20% Brand Recall &amp; Increase In Reach · 50% Leads Converted in Live Demo Session.</p>
+        <div class="case-meta">
+          <div class="m"><div class="v">+167%</div><div class="k">Visit duration</div></div>
+          <div class="m"><div class="v">+28%</div><div class="k">Unique visitors</div></div>
+          <div class="m"><div class="v">−18%</div><div class="k">Bounce rate</div></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-num">03 / 04 — Cleaning &amp; Plumbing</div>
+        <h3>Local Maps dominance across multi-city footprint.</h3>
+        <p>10–20 New Clients per Month Through Facebook Ads · Avg. $34 per Lead · 20% Brand Recall &amp; Increase In Reach · 50% Leads Converted in Live Demo Session.</p>
+        <div class="case-meta">
+          <div class="m"><div class="v">#1</div><div class="k">Local pack rank</div></div>
+          <div class="m"><div class="v">+44%</div><div class="k">Map clicks</div></div>
+          <div class="m"><div class="v">+312%</div><div class="k">Calls per month</div></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-num">04 / 04 — Landscaping</div>
+        <h3>Repositioned the category leader through paid + lifecycle.</h3>
+        <p>10–20 New Clients per Month Through Facebook Ads · Avg. $34 per Lead · 20% Brand Recall &amp; Increase In Reach · 50% Leads Converted in Live Demo Session.</p>
+        <div class="case-meta">
+          <div class="m"><div class="v">2.4x</div><div class="k">Pipeline value</div></div>
+          <div class="m"><div class="v">+20%</div><div class="k">Brand recall</div></div>
+          <div class="m"><div class="v">+750%</div><div class="k">Traffic growth</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY DIFFERENT ============ -->
+<section class="sec why-section" id="why">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="label">Why we're different</span>
+      <h2>Why Most Marketing Agencies Fail <em>(and Why We're Different).</em></h2>
+    </div>
+    <p style="max-width:780px;margin:-32px 0 48px;font-size:16px;line-height:1.65;color:var(--ink-2)">The marketing industry is broken. Too many agencies rely on flashy presentations, buzzwords, and surface-level results that don't translate into real business growth. We're not here to sugarcoat it: if your agency isn't focused on driving revenue and measurable ROI, they're wasting your time and money. Here's how we do things differently.</p>
+
+    <div class="why-wrap">
+      <div class="why-viewport">
+        <div class="why-track" id="whyTrack">
+      <div class="why-cell">
+        <div class="num">01 / Metrics</div>
+        <span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
+        <h3>Real Results, No Vanity Metrics</h3>
+        <p>Metrics like clicks, likes, and impressions are meaningless if they don't bring in leads or revenue. Our strategies focus on what grows your business: qualified leads, conversions, and profits.</p>
+      </div>
+      <div class="why-cell">
+        <div class="num">02 / Strategy</div>
+        <span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg></span>
+        <h3>Tailored Strategies, No Templates</h3>
+        <p>We build every campaign from the ground up to fit your business. No cookie-cutter playbooks, no recycled ideas — just custom strategies that actually work.</p>
+      </div>
+      <div class="why-cell">
+        <div class="num">03 / Trust</div>
+        <span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Transparency You Can Trust</h3>
+        <p>Confused by vague reports or jargon-filled explanations? We give you direct access to real-time dashboards and plain-spoken updates so you always know what's happening and why.</p>
+      </div>
+      <div class="why-cell">
+        <div class="num">04 / ROI</div>
+        <span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M14 6h7v7"/></svg></span>
+        <h3>Relentless Focus on ROI</h3>
+        <p>We don't stop at "good enough." If your investment doesn't drive growth, we fix it until it does. Your success is the only metric that matters.</p>
+      </div>
+      <div class="why-cell">
+        <div class="num">05 / Accountability</div>
+        <span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M4 7h16"/><path d="M6 7l-2 6a4 4 0 008 0L10 7"/><path d="M18 7l-2 6a4 4 0 008 0L22 7"/></svg></span>
+        <h3>Accountability You Deserve</h3>
+        <p>Agencies love to overpromise and underdeliver. We won't. We own your goals, and we'll always tell you the truth — even if it's uncomfortable. That's how real partnerships work.</p>
+      </div>
+      <div class="why-cell">
+        <div class="num">06 / Expertise</div>
+        <span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg></span>
+        <h3>Proven Expertise Without Complacency</h3>
+        <p>With 20 years of experience and over $100 million in client revenue generated, we've seen what works — and we're constantly innovating to stay ahead. You deserve a partner that evolves with the market, not one that rests on outdated tactics.</p>
+      </div>
+        </div>
+      </div>
+      <div class="why-controls">
+        <div class="why-dots" id="whyDots"></div>
+        <div class="why-arrows">
+          <button class="why-arr" id="whyPrev" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none"><path d="M10 3 L4 8 L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="why-arr" id="whyNext" aria-label="Next"><svg viewBox="0 0 16 16" fill="none"><path d="M6 3 L12 8 L6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:48px;font-size:15px;color:var(--ink-2)">If you're tired of agencies that overpromise and underdeliver, it's time to work with a team that puts results first. <a href="#cta" style="color:var(--lime);font-weight:500;border-bottom:1px solid rgba(213,244,90,0.4)">Let's Build Something Real →</a></p>
+  </div>
+</section>
+
+<!-- ============ CHALLENGE TABS ============ -->
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="label">Growth formula</span>
+      <h2>Our Growth Formula Delivers. <em>Everytime.</em></h2>
+      <p style="margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.08em;color:#56D960">Acquisition + Retention = Growth 📈</p>
+    </div>
+    <p style="max-width:680px;margin:-32px 0 48px;font-size:16px;color:var(--ink-2)">What's the main challenge preventing your business from getting more leads and customers?</p>
+
+    <div class="challenge">
+      <div class="ctabs">
+        <button class="ctab active" data-tab="rank"><span class="n">01</span><span class="lbl">My website isn't ranking on Google</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 3l4 3-4 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ctab" data-tab="ads"><span class="n">02</span><span class="lbl">I want to run Google Ads locally to generate leads</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 3l4 3-4 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ctab" data-tab="convert"><span class="n">03</span><span class="lbl">My website isn't converting traffic to leads</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 3l4 3-4 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ctab" data-tab="social"><span class="n">04</span><span class="lbl">I'm unhappy with my Social Media presence</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 3l4 3-4 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ctab" data-tab="content"><span class="n">05</span><span class="lbl">I am not creating enough engaging content</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 3l4 3-4 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ctab" data-tab="align"><span class="n">06</span><span class="lbl">My marketing and sales process are not aligned</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 3l4 3-4 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+
+      <div class="cpane active" data-pane="rank">
+        <span class="pill"><span class="dot"></span>Local SEO</span>
+        <h3>My website isn't <em>ranking on Google</em></h3>
+        <p>In the competitive digital landscape, local small businesses must distinguish themselves from national brands and captivate local audiences. To elevate your website's Google ranking and enhance visibility, concentrate on refining your SEO strategy with precise keywords, engaging content, and by enhancing site speed and mobile responsiveness. To address this, focus on optimizing your online presence strategically:</p>
+        <ul>
+          <li>Enhance your search result ranking with an optimized Google Business Profile</li>
+          <li>Attract relevant local traffic from Google local searches with fresh content</li>
+          <li>Convert visitors into engaged phone calls, form leads and customers</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Get a Local SEO Audit
+          <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+      <div class="cpane" data-pane="ads">
+        <span class="pill"><span class="dot"></span>Paid Search</span>
+        <h3>I want to run Google Ads <em>locally to generate leads</em></h3>
+        <p>Considering local Google Ads to drive leads? Utilizing local Google Ads not only boosts your visibility but also accelerates the path to tangible results, ensuring a quicker connection with your target audience and a more immediate impact on your growth objectives. Since Google Ads is extremely competitive with local and national brands competing, here's what you should focus on:</p>
+        <ul>
+          <li>Create your advertising budget based on profits per service</li>
+          <li>Optimize ROI by tracking your phone calls</li>
+          <li>Create landing pages for each service you're promoting</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Get a Free Google Ads Analysis
+          <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+      <div class="cpane" data-pane="convert">
+        <span class="pill"><span class="dot"></span>Conversion</span>
+        <h3>My website isn't <em>converting traffic to leads</em></h3>
+        <p>If your website isn't converting traffic into leads, a strategic redesign can be the solution to bridge the gap between visitor engagement and conversion. Addressing this issue involves a deep dive into improving several core aspects of your website to make it more effective. A website is said to be the best salesperson. Key strategies to consider include:</p>
+        <ul>
+          <li>Streamlining navigation for intuitive user journeys.</li>
+          <li>Incorporating compelling calls-to-action.</li>
+          <li>Optimizing for mobile responsiveness and speed.</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Get a Free Web Site Audit
+          <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+      <div class="cpane" data-pane="social">
+        <span class="pill"><span class="dot"></span>Social</span>
+        <h3>I'm unhappy with my <em>Social Media presence</em></h3>
+        <p>If your social media isn't capturing the engagement you aim for, revitalizing your approach can transform your online presence. Emphasizing platform-specific strategies, our focus is on making your social channels not just visible but vibrantly interactive and aligned with your brand's essence. For a dynamic and effective social media presence:</p>
+        <ul>
+          <li>Tailor content for each platform.</li>
+          <li>Launch targeted advertising campaigns.</li>
+          <li>Foster active community interaction.</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Get a Free Social Media Review
+          <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+      <div class="cpane" data-pane="content">
+        <span class="pill"><span class="dot"></span>Content</span>
+        <h3>I am not creating <em>enough engaging content</em></h3>
+        <p>If you're encountering difficulties in creating enough engaging content, it's crucial to reevaluate and enhance your content creation strategy. Leveraging a variety of formats, including videos and short-form content, is essential for capturing and maintaining your audience's interest. By emphasizing the storytelling aspect of your brand and optimizing for engagement, your content will not only stand out but also deeply resonate with your target audience. To achieve this:</p>
+        <ul>
+          <li>Produce captivating videos.</li>
+          <li>Craft concise, engaging posts.</li>
+          <li>Elevate platform engagement.</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Get a Content Strategy Session
+          <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+      <div class="cpane" data-pane="align">
+        <span class="pill"><span class="dot"></span>Operations</span>
+        <h3>My marketing and sales <em>process are not aligned</em></h3>
+        <p>Addressing the disconnect between marketing and sales is crucial for enhancing business growth. A practical solution involves leveraging technology to synchronize and optimize these efforts. Implementing a CRM system that automatically captures leads and nurtures customers can bridge the gap, providing a foundation for a more integrated strategy. To effectively merge marketing and sales for better cohesion and improved results:</p>
+        <ul>
+          <li>Implement an integrated CRM system.</li>
+          <li>Automate lead capture and nurturing.</li>
+          <li>Analyze lead and sales data.</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Get a Free Digital Marketing Strategy
+          <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIFY ============ -->
+<section class="testify">
+  <div class="testify-inner">
+    <div class="testify-grid">
+      <div>
+        <h5 style="margin-bottom:24px">// Challenges → Result</h5>
+        <h2>What real partnerships deliver, every month.</h2>
+        <ul style="margin-top:32px">
+          <li>10–20 New Clients per Month Through Facebook Ads</li>
+          <li>Avg. $34 per Lead Through Facebook Ads</li>
+          <li>20% Brand Recall &amp; Increase In Reach</li>
+          <li>50% Leads Converted in Live Demo Session</li>
+        </ul>
+      </div>
+      <div class="qs">
+        <div class="q"><div class="n"><em>18</em>%</div><div class="l">Improve Bounce Rate</div></div>
+        <div class="q"><div class="n"><em>167</em>%</div><div class="l">Average Visit Duration</div></div>
+        <div class="q"><div class="n"><em>28</em>%</div><div class="l">Unique Visitors</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDATION ============ -->
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="label">The foundation</span>
+      <h2>Your website is the foundation of <em>your online empire.</em></h2>
+    </div>
+    <div class="bento">
+      <div class="card span-3 widget-green">
+        <span class="pill"><span class="dot"></span>Build</span>
+        <h3 style="margin-top:24px">Crafting &amp; fine-tuning your website is pivotal.</h3>
+        <p>Pivotal for amplifying your visibility and climbing the ranks in search results, laying the groundwork for your online footprint.</p>
+      </div>
+      <div class="card span-3 widget-blue">
+        <span class="pill"><span class="dot"></span>Engage</span>
+        <h3 style="margin-top:24px">A meticulously designed website captures attention.</h3>
+        <p>While meeting search engine criteria, propelling your business to prominence in the crowded digital arena. The focus is on delivering a smooth, engaging user experience that draws visitors in, paired with smart optimization strategies that elevate your presence on Google Maps and organic search results.</p>
+      </div>
+      <div class="card span-6 light-card" style="background:#f5f5f5;color:#0A0A0F;border-color:rgba(17,24,39,0.10)">
+        <div class="card-split">
+          <div>
+            <h3 style="max-width:30ch;margin-bottom:18px;color:#0A0A0F">By adopting this comprehensive strategy, your business doesn't just draw more traffic — it keeps visitors engaged and converts them into devoted customers.</h3>
+            <p style="color:#4B5563">Bolstering your status as a local leader and driving long-term growth.</p>
+            <a href="#cta" class="btn btn-primary" style="margin-top:32px">Schedule a 90 min deep dive
+              <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </div>
+          <div class="orbit-card" aria-hidden="true">
+            <svg class="orbit-svg" viewBox="-160 -160 320 320">
+              <circle class="orbit-ring" r="40"/>
+              <circle class="orbit-ring" r="80"/>
+              <circle class="orbit-ring" r="120"/>
+              <circle class="orbit-ring" r="150" opacity="0.6"/>
+              <circle class="orbit-core-glow" r="22"/>
+              <circle class="orbit-core" r="9"/>
+              <g>
+                <circle class="orbit-dot" cx="80" cy="0" r="5"/>
+                <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite"/>
+              </g>
+              <g>
+                <circle class="orbit-dot" cx="-120" cy="0" r="4"/>
+                <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="22s" repeatCount="indefinite"/>
+              </g>
+              <g>
+                <circle class="orbit-dot" cx="0" cy="-150" r="7"/>
+                <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="34s" repeatCount="indefinite"/>
+              </g>
+              <g>
+                <circle class="orbit-dot muted" cx="0" cy="150" r="5"/>
+                <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="46s" repeatCount="indefinite"/>
+              </g>
+              <circle class="orbit-core-glow" r="22">
+                <animate attributeName="r" values="14;28;14" dur="2.8s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.35;0;0.35" dur="2.8s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUDIT ============ -->
+<section class="audit">
+  <div class="audit-card">
+    <div>
+      <span class="pill" style="background:rgba(0,0,0,0.12);border-color:rgba(0,0,0,0.2);color:rgba(0,0,0,0.7)"><span class="dot" style="background:#0A0A0F;box-shadow:0 0 0 4px rgba(0,0,0,0.12)"></span>Free instant audit</span>
+      <h2>Get a FREE <em style="color:rgba(0,0,0,0.55)">On-the-Spot</em> SEO Analysis.</h2>
+      <p>Having trouble attracting visitors and leads? Find out how your site measures up in just moments. Results delivered straight to your inbox.</p>
+    </div>
+    <div>
+      <form class="audit-form" onsubmit="event.preventDefault();window.open('https://grader.app/grader/eiDj4ES5xRw','_blank')">
+        <input type="url" placeholder="yourwebsite.com" required />
+        <button type="submit" class="btn">Get Audit
+          <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+      </form>
+      <p style="margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(0,0,0,0.55)">// instant report · no commitment</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="label">The clear choice</span>
+      <h2>Why You Deserve the Best: <em>A Clear Comparison of Your Options.</em></h2>
+    </div>
+    <div class="compare-table">
+      <div class="crow head">
+        <div>Capability</div>
+        <div class="ims">IMS</div>
+        <div>In-House Teams</div>
+        <div>Small/Local Agencies</div>
+      </div>
+      <div class="crow">
+        <div class="feat">Experience &amp; Industry Expertise</div>
+        <div class="ims"><span class="check">✓</span>17+ Years of Expertise</div>
+        <div><span class="x">×</span>Limited to Individual Skills</div>
+        <div><span class="x">×</span>Often Narrow in Focus</div>
+      </div>
+      <div class="crow">
+        <div class="feat">Range of Services</div>
+        <div class="ims"><span class="check">✓</span>Full Suite of Services</div>
+        <div><span class="x">×</span>Only What Internal Staff Knows</div>
+        <div><span class="x">×</span>Limited Service Offerings</div>
+      </div>
+      <div class="crow">
+        <div class="feat">Custom Strategy &amp; Personalized Service</div>
+        <div class="ims"><span class="check">✓</span>100% Tailored Solutions</div>
+        <div><span class="x">×</span>One-Size-Fits-All Approaches</div>
+        <div><span class="x">×</span>Prepackaged Strategies</div>
+      </div>
+      <div class="crow">
+        <div class="feat">Transparency &amp; Reporting</div>
+        <div class="ims"><span class="check">✓</span>Real-Time Dashboards</div>
+        <div><span class="x">×</span>Often Inconsistent Reporting</div>
+        <div><span class="x">×</span>Reports Less Frequently</div>
+      </div>
+      <div class="crow">
+        <div class="feat">Client Support &amp; Communication</div>
+        <div class="ims"><span class="check">✓</span>Dedicated Account Manager</div>
+        <div><span class="x">×</span>Internal Support Overloaded</div>
+        <div><span class="x">×</span>Lower Priority Support</div>
+      </div>
+      <div class="crow">
+        <div class="feat">Proven Results &amp; Case Studies</div>
+        <div class="ims"><span class="check">✓</span>Documented Case Studies</div>
+        <div><span class="x">×</span>Lack of External Results</div>
+        <div><span class="x">×</span>Less Experience with Big Clients</div>
+      </div>
+      <div class="crow">
+        <div class="feat">Scalability of Services</div>
+        <div class="ims"><span class="check">✓</span>Can Grow with Your Business</div>
+        <div><span class="x">×</span>Limited Capacity to Scale</div>
+        <div><span class="x">×</span>Harder to Adapt to Growth</div>
+      </div>
+      <div class="crow">
+        <div class="feat">Pricing Flexibility</div>
+        <div class="ims"><span class="check">✓</span>Flexible Monthly Pricing</div>
+        <div><span class="x">×</span>Expensive Long-Term Commitments</div>
+        <div><span class="x">×</span>Requires Lengthy Contracts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final" id="cta">
+  <div class="final-inner">
+    <span class="pill"><span class="dot"></span>Limited spots</span>
+    <h2>Growth doesn't happen <em>by accident.</em></h2>
+    <p>Explore what IMS has to offer and see if it's a good match for your digital marketing goals.</p>
+    <a href="#" class="btn btn-primary" style="padding:18px 28px;font-size:15px">Book a Free Strategy Session
+      <span class="pip"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <div class="final-note">// Limited spots are available.</div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo"><span class="ldot"></span>IMS<sup style="font-size:12px;color:var(--ink-3);font-weight:400">©</sup></div>
+        <p>Your Bridge to Sales and Marketing Success.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Hub</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Industries</a></li>
+          <li><a href="#">Success Stories</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="#">Expert Websites</a></li>
+          <li><a href="#">SEO and Content Marketing</a></li>
+          <li><a href="#">Social</a></li>
+          <li><a href="#">Paid</a></li>
+          <li><a href="#">Retargeting ads</a></li>
+          <li><a href="#">Paid Social</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>More</h5>
+        <ul>
+          <li><a href="#">Reputation Management</a></li>
+          <li><a href="#">Local</a></li>
+          <li><a href="#">Studio</a></li>
+          <li><a href="#">Email</a></li>
+          <li><a href="#">10X GRO</a></li>
+          <li><a href="#">Authorityx</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Follow Us</h5>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/ims-net/">LinkedIn ↗</a></li>
+          <li><a href="https://www.facebook.com/IMSGrowth">Facebook ↗</a></li>
+          <li><a href="https://www.instagram.com/sthimothy/">Instagram ↗</a></li>
+          <li><a href="https://www.youtube.com/c/Clickxio">YouTube ↗</a></li>
+          <li><a href="https://www.tiktok.com/@sthimothy">TikTok ↗</a></li>
+          <li><a href="https://www.threads.net/@sthimothy">Threads ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-locations">
+      <h5>// Global Offices</h5>
+      <div class="loc-grid">
+        <div class="loc"><strong>Chicago</strong>110 North Wacker Drive,<br>Suite 2500<br>Chicago, IL 60606</div>
+        <div class="loc"><strong>Singapore</strong>Six Battery Road,<br>Level 42 30 Cecil Street<br>Singapore, 049909</div>
+        <div class="loc"><strong>Australia</strong>North Point Tower,<br>Level 40, 100 Miller Street<br>Sydney, NSW 2060</div>
+        <div class="loc"><strong>Dallas-Fort Worth</strong>8330 Lyndon B Johnson<br>Fwy Suite 618,<br>Dallas, TX 75243</div>
+        <div class="loc"><strong>Nashville</strong>3266 Memorial<br>Blvd E302<br>Murfreesboro, TN 37129</div>
+        <div class="loc"><strong>Hong Kong</strong>979 King's Road<br>Taikoo Place,<br>Level 8 Hong Kong</div>
+        <div class="loc"><strong>UK</strong>415 High Street<br>London,<br>United Kingdom E15 4QZ</div>
+        <div class="loc"><strong>Florida</strong>3301 Bonita Beach Rd SW,<br>Bonita Springs,<br>FL 34134</div>
+        <div class="loc"><strong>Dubai</strong>Building 11, Level 7<br>Bay Square, Business Bay<br>Dubai, UAE</div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div>© 2026 IMS · Your Bridge to Sales &amp; Marketing Success · All Rights Reserved</div>
+      <div class="links">
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="socials">
+        <a class="social" href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v16H4zM6 2.5a2 2 0 110 4 2 2 0 010-4zM10 10h4v2c.6-1 2-2.3 4-2.3 4 0 5 2.6 5 6V20h-4v-3.5c0-1.5-.5-2.7-2-2.7s-2 1-2 2.5V20h-4z"/></svg></a>
+        <a class="social" href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a class="social" href="#" aria-label="Twitter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="social" href="#" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8s-.2-1.6-.8-2.3c-.8-.9-1.7-.9-2.1-1C15.7 4.5 12 4.5 12 4.5s-3.7 0-7.1.2c-.4 0-1.3.1-2.1 1C2.2 6.4 2 8 2 8S1.8 9.9 1.8 11.8v1.4c0 1.9.2 3.8.2 3.8s.2 1.6.8 2.3c.8.9 1.9.9 2.4 1 1.7.2 7.1.2 7.1.2s3.7 0 7.1-.2c.4-.1 1.3-.1 2.1-1 .6-.7.8-2.3.8-2.3s.2-1.9.2-3.8v-1.4c0-1.9-.2-3.8-.2-3.8zM10 15V9l5.2 3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script>
+  // Challenge tabs
+  document.querySelectorAll('.ctab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.ctab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.cpane').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.querySelector('.cpane[data-pane="' + t.dataset.tab + '"]').classList.add('active');
+  }));
+
+  // Countdown
+  (function(){
+    var KEY = 'ims_cd_target_v6';
+    var t = parseInt(localStorage.getItem(KEY) || '0', 10);
+    if(!t || t < Date.now()){ t = Date.now() + (2*86400 + 4*3600 + 51*60 + 47) * 1000; localStorage.setItem(KEY, t); }
+    var els = {
+      hours:   document.querySelector('[data-flip="hours"]'),
+      minutes: document.querySelector('[data-flip="minutes"]'),
+      seconds: document.querySelector('[data-flip="seconds"]')
+    };
+    function pad(n){ return (n<10?'0':'') + Math.max(0,n); }
+    function tick(){
+      var diff = Math.max(0, Math.floor((t - Date.now())/1000));
+      var h = Math.floor((diff%86400)/3600);
+      var m = Math.floor((diff%3600)/60);
+      var s = diff%60;
+      if(els.hours) els.hours.textContent = pad(h);
+      if(els.minutes) els.minutes.textContent = pad(m);
+      if(els.seconds) els.seconds.textContent = pad(s);
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
+  // Nav scroll state
+  var nav = document.querySelector('.nav');
+  function navScroll(){
+    if(window.scrollY > 20) nav.style.boxShadow = '0 10px 40px rgba(0,0,0,0.35)';
+    else nav.style.boxShadow = 'none';
+  }
+  window.addEventListener('scroll', navScroll, {passive:true});
+
+  // Theme toggle (dark / light)
+  (function(){
+    var root = document.documentElement;
+    var stored = null;
+    try { stored = localStorage.getItem('ims-theme'); } catch(e){}
+    if(stored === 'light') root.setAttribute('data-theme','light');
+    var btn = document.querySelector('.theme-toggle');
+    if(btn){
+      btn.addEventListener('click', function(){
+        var isLight = root.getAttribute('data-theme') === 'light';
+        if(isLight){ root.removeAttribute('data-theme'); try{localStorage.setItem('ims-theme','dark');}catch(e){} }
+        else { root.setAttribute('data-theme','light'); try{localStorage.setItem('ims-theme','light');}catch(e){} }
+      });
+    }
+  })();
+  (function(){
+    var track = document.getElementById('whyTrack');
+    if(!track) return;
+    var cells = track.querySelectorAll('.why-cell');
+    var prev = document.getElementById('whyPrev');
+    var next = document.getElementById('whyNext');
+    var dotsEl = document.getElementById('whyDots');
+    function perView(){
+      var w = window.innerWidth;
+      if(w <= 600) return 1;
+      if(w <= 900) return 2;
+      return 3;
+    }
+    var page = 0;
+    function pages(){ return Math.max(1, Math.ceil(cells.length / perView())); }
+    function buildDots(){
+      dotsEl.innerHTML = '';
+      for(var i=0;i<pages();i++){
+        var b = document.createElement('button');
+        b.className = 'why-dot' + (i===page?' active':'');
+        b.setAttribute('aria-label','Page '+(i+1));
+        (function(idx){ b.addEventListener('click',function(){ page=idx; render(); }); })(i);
+        dotsEl.appendChild(b);
+      }
+    }
+    function render(){
+      var pv = perView();
+      var maxPage = pages() - 1;
+      if(page > maxPage) page = maxPage;
+      if(page < 0) page = 0;
+      track.style.transform = 'translateX(-' + (page * 100) + '%)';
+      [].forEach.call(dotsEl.children, function(d,i){ d.classList.toggle('active', i===page); });
+      prev.disabled = page === 0;
+      next.disabled = page === maxPage;
+    }
+    prev.addEventListener('click', function(){ page--; render(); });
+    next.addEventListener('click', function(){ page++; render(); });
+    window.addEventListener('resize', function(){ buildDots(); render(); });
+    buildDots(); render();
+  })();
+</script>
+</body>
+</html>
